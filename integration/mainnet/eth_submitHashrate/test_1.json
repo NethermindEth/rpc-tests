@@ -18,8 +18,8 @@
             "id":1,
             "jsonrpc":"2.0",
             "error":{
-                "code":-32000,
-                "message":"not supported, consensus engine is not ethash"
+                "code":-32601,
+                "message":"the method eth_submitHashrate does not exist/is not available"
             }
         }
     }

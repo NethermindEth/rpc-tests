@@ -3,7 +3,7 @@
     "test": {
         "tags": [ "@check-fields:returnData,status,error", "@pruned","@full","@no-reference"],
       "reference": "",
-      "description": "HasStorage RAM-batch bug: block 1 deploys contract C via CREATE2 from factory (constructor sets storage[0]=42); block 2 clears C code+nonce via stateOverrides then calls factory again with same salt; EIP-7610 must detect storage collision and CREATE2 must return 0; bug: simulationIntraBlockStateReader.HasStorage only checks RangeAsOf(firstMinTxNum) and misses RAM-batch storage written by prior simulated blocks. Factory=0xf1f1..., C=0x3f66e869196db7f72c20dc13b8e3a1437035e786. With fix: block2 call returnData=0x000..000 (collision). With bug: returnData=0x000...[C address] (wrong CREATE2 success)."
+      "description": "Block 1 deploys contract C via CREATE2 from factory (constructor sets storage[0]=42); block 2 clears C code+nonce via stateOverrides then calls the factory again with the same salt. C keeps its storage but has no code and nonce 0, so there is no EIP-684 collision and CREATE2 succeeds again, returning C. Nethermind does not apply the EIP-7610 storage-collision rule (removed in NethermindEth/nethermind#12935). Factory=0xf1f1..., C=0x3f66e869196db7f72c20dc13b8e3a1437035e786."
     },
     "request": {
       "id": 1,
@@ -100,7 +100,7 @@
           "gasUsed": "0xfc34c",
           "logs": [],
           "maxUsedGas": "0xfc34c",
-          "returnData": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "returnData": "0x3f66e869196db7f72c20dc13b8e3a1437035e786000000000000000000000000",
           "status": "0x1"
         }
       ],

@@ -71,6 +71,10 @@
               "value": "0x0"
             },
             "error": "Reverted",
+            "result": {
+              "gasUsed": "0x12",
+              "output": "0xdeadbeef"
+            },
             "subtraces": 0,
             "traceAddress": [
               0

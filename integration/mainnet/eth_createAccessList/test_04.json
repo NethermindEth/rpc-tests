@@ -49,7 +49,7 @@
                         "storageKeys": []
                     }
                 ],
-                "error": "revert",
+                "error": "execution reverted",
                 "gasUsed": "0xb396"
             }
         }

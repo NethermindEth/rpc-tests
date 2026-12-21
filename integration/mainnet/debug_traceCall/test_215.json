@@ -38,7 +38,7 @@
       "jsonrpc": "2.0",
       "id": 1,
       "error": {
-        "code": -32000,
+        "code": -32602,
         "message": "account 0x0000000000000000000000000000000000005678 has both 'state' and 'stateDiff'"
       }
     },
